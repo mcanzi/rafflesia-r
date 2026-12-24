@@ -1,0 +1,36 @@
+devtools::load_all()
+library(dplyr)
+
+on_site <- ggplot2::theme(plot.background = ggplot2::element_blank(), geom = ggplot2::element_geom(ink = palette[["piece-white"]]))
+save_figure <- function(plot, name, ...) {
+  ggplot2::ggsave(file.path("man/figures", name), plot + on_site, dpi = 160, bg = "transparent", ...)
+}
+
+fen <- "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+best <- analyse_positions(fen)
+save_figure(plot_position(fen, arrows = best$move, score = expected_score(best$cp)), "position.png", width = 5, height = 5)
+
+ragg::agg_png("man/figures/palettes.png", width = 12, height = 3, units = "in", res = 160, background = "transparent")
+grid::pushViewport(grid::viewport(layout = grid::grid.layout(1, length(season_boards))))
+purrr::iwalk(names(season_boards), \(season, column) {
+  print(
+    plot_position(fen, arrows = best$move, last = "b8c6", palette = season) + on_site,
+    vp = grid::viewport(layout.pos.col = column)
+  )
+})
+dev.off()
+
+readme <- readLines("README.md")
+readme_code <- function(heading) {
+  opening <- which(readme == "```r" & seq_along(readme) > which(readme == heading))[1]
+  closing <- which(readme == "```" & seq_along(readme) > opening)[1]
+  parse(text = readme[(opening + 1):(closing - 1)])
+}
+
+games <- eval(readme_code("## Draw games"))
+framed <- ggplot2::theme(panel.border = ggplot2::element_rect(colour = season_boards$autumn[["dark"]], fill = NA, linewidth = 0.5))
+save_figure(games + framed, "games.png", width = 7, height = 4.5)
+
+eval(readme_code("## Choose an engine")[1])
+animate_game <- function(...) rafflesia::animate_game(..., background = palette[["floor"]])
+withr::with_dir("man/figures", eval(readme_code("## Animate a game")))
