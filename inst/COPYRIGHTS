@@ -1,0 +1,13 @@
+The package is by Massimiliano Canzi, under the MIT licence in the file LICENSE, except for the data below.
+
+Games of the 2026 World Championship
+Files: extdata/championship_games.pgn, the data set championship_games, and the figures games.png and game.gif of the README
+Source: Lichess, https://lichess.org/broadcast/fide-world-chess-championship-2026/qfkdt8mn
+Licence: Creative Commons Attribution-ShareAlike 4.0 International, https://creativecommons.org/licenses/by-sa/4.0/
+Changes: the comments and some tags were left out, and the data set has the positions added
+
+Chess openings
+Files: the data set openings
+Source: Lichess, https://github.com/lichess-org/chess-openings
+Licence: CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/
+Changes: the moves in UCI notation and the positions were added
